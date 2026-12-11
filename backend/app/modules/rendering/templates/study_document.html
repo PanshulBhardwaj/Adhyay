@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src file:; style-src file: 'unsafe-inline'; script-src file: 'unsafe-inline'">
+<title>{{ title }}</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Source Serif"; src: url("assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; }
+:root { --ink:#1d1d1f; --muted:#6e6e73; --line:#e6e4e0; --paper:#ffffff; --tint:#f6f5f2; --blue:#1f3bff; --cyan:#19b4ff; --lime:#c9f26b;
+        --src:#0f7b55; --src-bg:#e8f6ef; --ai:#3b45d8; --ai-bg:#eef0ff; --q:#8a4b00; --q-bg:#fff4e2; }
+* { box-sizing: border-box; }
+html { font-family: "Inter", system-ui, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.55; }
+body { margin: 0; }
+h1, h2, h3 { font-family: "Source Serif", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 17pt; margin: 0 0 4mm; display: flex; align-items: baseline; gap: 3mm; }
+h2 .num { font-family: "Inter"; font-size: 9pt; color: var(--muted); font-weight: 600; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+section.sec { margin-top: 10mm; }
+section.sec h2 { break-after: avoid; padding-top: 4mm; border-top: 1px solid var(--line); }
+section.sec.major { break-before: page; margin-top: 0; }
+section.sec.major h2 { border-top: none; padding-top: 0; }
+.cover { height: 245mm; break-after: page; display: flex; flex-direction: column; justify-content: space-between; padding: 6mm 2mm; }
+.cover .brand { font-weight: 700; letter-spacing: .02em; font-size: 11pt; }
+.cover h1 { font-size: 34pt; line-height: 1.1; margin: 0 0 4mm; }
+.cover .meta { display: grid; grid-template-columns: max-content 1fr; gap: 2mm 8mm; font-size: 10pt; color: var(--muted); }
+.cover .meta b { color: var(--ink); font-weight: 600; }
+.orb { width: 34mm; height: 34mm; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--cyan), var(--blue) 70%); opacity: .9; }
+.legend { display: flex; gap: 3mm; flex-wrap: wrap; margin-top: 6mm; }
+.card { background: var(--tint); border: 1px solid var(--line); border-radius: 4mm; padding: 4mm 5mm; margin: 0 0 4mm; break-inside: avoid; }
+.focus { border-left: 1.2mm solid var(--blue); background: #f3f5ff; border-radius: 3mm; padding: 3mm 4mm; margin: 0 0 5mm; font-size: 9.6pt; }
+.badge { display: inline-block; font-family: "Inter"; font-size: 7.4pt; font-weight: 600; padding: .5mm 2.2mm; border-radius: 10mm; letter-spacing: .02em; vertical-align: middle; }
+.b-src { color: var(--src); background: var(--src-bg); }
+.b-ai { color: var(--ai); background: var(--ai-bg); }
+.b-q { color: var(--q); background: var(--q-bg); }
+.b-ok { color: #2e5d00; background: var(--lime); }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.formula { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4mm; align-items: center; }
+.formula .eq { font-size: 12pt; text-align: center; }
+.small { font-size: 8.8pt; color: var(--muted); }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 2mm 0 5mm; }
+table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 2mm 2.5mm; text-align: left; vertical-align: top; }
+table.cmp th { font-weight: 600; background: var(--tint); }
+ol.steps { padding-left: 6mm; } ol.steps li { margin-bottom: 1.6mm; }
+.flow { display: flex; flex-wrap: wrap; gap: 2mm; align-items: center; margin: 2mm 0 5mm; }
+.flow .step { background: #fff; border: 1px solid var(--line); border-radius: 3mm; padding: 2mm 3mm; font-size: 9.4pt; max-width: 55mm; }
+.flow .arrow { color: var(--blue); font-weight: 700; }
+.fig { text-align: center; margin: 3mm 0 6mm; break-inside: avoid; } .fig img { max-width: 100%; max-height: 95mm; border-radius: 2mm; border: 1px solid var(--line); }
+.q { margin: 0 0 5mm; break-inside: avoid; } .q .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 6mm; margin-top: 2mm; }
+.flash { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; } .flash .card { margin: 0; }
+.check { display: flex; gap: 3mm; margin-bottom: 2mm; } .box { width: 4mm; height: 4mm; border: 1.2px solid var(--muted); border-radius: 1mm; flex: none; margin-top: 1mm; }
+.answer-line { border-bottom: 1px dotted #bbb; height: 7mm; }
+p { margin: 0 0 2.4mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="row"><span class="brand">Adhyay</span><span class="small">Personalised hybrid study document</span></div>
+  <div>
+    <div class="orb"></div>
+    <h1>{{ chapter }}</h1>
+    <div class="meta">
+      <span>Subject</span><b>{{ subject }}</b>
+      <span>Exam target</span><b>{{ exam_target }}</b>
+      <span>Generated</span><b>{{ generated_on }}</b>
+      <span>Learning profile</span><b>Version {{ profile_version }}</b>
+      <span>Based on</span><b>{{ original_filename }}</b>
+    </div>
+    <div class="legend">
+      <span class="badge b-src">From your PDF · page n</span>
+      <span class="badge b-ai">AI explanation / AI example</span>
+      <span class="badge b-q">AI-generated practice (not a previous-year paper)</span>
+    </div>
+  </div>
+  <div class="small">
+    Content marked “From your PDF” was extracted from the material you uploaded and checked against it. Everything else was generated
+    to suit how you learn. Practice answers were checked by calculation and/or independent re-solving: {{ validation.questions_verified }} questions passed and are included{% if validation.questions_total > validation.questions_verified %}; {{ validation.questions_total - validation.questions_verified }} that failed were removed{% endif %}. Always cross-check with your teacher or textbook if something looks off.
+  </div>
+</div>
+
+{% for key in sequence %}
+<section class="sec{% if loop.first or key in ('practice_main', 'solutions', 'revision_sheet') %} major{% endif %}" id="{{ key }}">
+<h2><span class="num">{{ loop.index }}</span>{{ titles[key] }}</h2>
+{% if key in focus_sections %}<div class="focus"><b>Extra emphasis for you.</b> This section is expanded because of how you learn best.</div>{% endif %}
+
+{% if key == "overview" %}
+  <span class="badge b-ai">AI explanation</span>
+  {{ c.overview | md }}
+  {% if s.topics %}<h3>What this chapter covers</h3>
+  <table class="cmp"><tr><th>Topic</th><th>Sub-topics</th><th>Pages</th></tr>
+  {% for t in s.topics %}<tr><td>{{ t.title | inline }}</td><td>{{ t.subtopics | join(", ") }}</td><td>{{ t.pages | join(", ") }}</td></tr>{% endfor %}
+  </table>{% endif %}
+  <h3>How this document teaches you</h3>
+  <ul>{% for line in style %}<li>{{ line }}</li>{% endfor %}</ul>
+
+{% elif key == "source_concepts" %}
+  {% for d in s.definitions %}<div class="card"><div class="row"><b>{{ d.term | inline }}</b><span class="badge b-src">From your PDF{% if d.page %} · p. {{ d.page }}{% endif %}</span></div>{{ d.statement | md }}</div>{% else %}<p class="small">No explicit definitions were found in the uploaded material.</p>{% endfor %}
+  {% if s.derivations %}<h3>Derivations in your material</h3>
+  {% for d in s.derivations %}<div class="card"><div class="row"><b>{{ d.title | inline }}</b><span class="badge b-src">From your PDF{% if d.page %} · p. {{ d.page }}{% endif %}</span></div><ol class="steps">{% for st in d.outline %}<li>{{ st | inline }}</li>{% endfor %}</ol></div>{% endfor %}{% endif %}
+
+{% elif key == "explanations" %}
+  {% for e in c.explanations %}<div class="card"><div class="row"><h3 style="margin:0">{{ e.topic | inline }}</h3><span class="badge b-ai">AI explanation</span></div>
+    {{ e.body | md }}
+    {% if e.analogy %}<p><b>Analogy:</b> {{ e.analogy | inline }}</p>{% endif %}
+    {% if e.check_question %}<p><b>Quick check:</b> {{ e.check_question | inline }}</p>{% endif %}</div>{% endfor %}
+
+{% elif key == "formulas" %}
+  {% for f in s.formulas %}<div class="card formula"><div class="eq">$${{ f.latex }}$$</div>
+    <div><div class="row"><b>{{ f.name | inline }}</b><span class="badge b-src">From your PDF{% if f.page %} · p. {{ f.page }}{% endif %}</span></div>
+    {{ f.meaning | md }}{% if f.conditions %}<p class="small"><b>Valid when:</b> {{ f.conditions | inline }}</p>{% endif %}{% if f.units %}<p class="small"><b>Units:</b> {{ f.units }}</p>{% endif %}</div></div>
+  {% else %}<p class="small">No formulas were detected in the uploaded material.</p>{% endfor %}
+  {% if s.units_notation %}<p class="small"><b>Notation used in your material:</b> {{ s.units_notation | join("; ") }}</p>{% endif %}
+
+{% elif key == "visuals" %}
+  {% for cmp in c.comparisons %}<h3>{{ cmp.title | inline }} <span class="badge b-ai">AI explanation</span></h3>
+    <table class="cmp"><tr>{% for col in cmp.columns %}<th>{{ col | inline }}</th>{% endfor %}</tr>{% for r in cmp.rows %}<tr>{% for cell in r %}<td>{{ cell | inline }}</td>{% endfor %}</tr>{% endfor %}</table>{% endfor %}
+  {% for fl in c.step_flows %}<h3>{{ fl.title | inline }} <span class="badge b-ai">AI explanation</span></h3>
+    <div class="flow">{% for st in fl.steps %}<div class="step">{{ st | inline }}</div>{% if not loop.last %}<span class="arrow">→</span>{% endif %}{% endfor %}</div>{% endfor %}
+  {% for fig in figures %}<div class="fig"><img src="{{ fig.data_uri }}" alt="Figure from page {{ fig.page }}"><div class="small"><span class="badge b-src">Original figure · p. {{ fig.page }}</span></div></div>{% endfor %}
+  {% if not c.comparisons and not c.step_flows and not figures %}<p class="small">No diagrams were needed for this chapter.</p>{% endif %}
+
+{% elif key == "worked_examples" %}
+  {% for w in c.worked_examples %}<div class="card"><div class="row"><h3 style="margin:0">{{ w.title | inline }}</h3>
+    {% if w.is_from_source %}<span class="badge b-src">From your PDF · p. {{ w.based_on_source_page }}</span>{% else %}<span class="badge b-ai">AI example</span>{% endif %}</div>
+    {{ w.problem | md }}<ol class="steps">{% for st in w.steps %}<li>{{ st | inline }}</li>{% endfor %}</ol>
+    <p><b>Answer:</b> {{ w.final_answer | inline }}</p></div>{% endfor %}
+
+{% elif key == "common_mistakes" %}
+  {% for m in c.common_mistakes %}<div class="card"><span class="badge b-ai">AI explanation</span>
+    <p><b>Mistake:</b> {{ m.mistake | inline }}</p><p><b>Why it's wrong:</b> {{ m.why_wrong | inline }}</p><p><b>Fix:</b> {{ m.fix | inline }}</p></div>{% endfor %}
+
+{% elif key == "source_examples" %}
+  {% for ex in s.examples %}<div class="card"><div class="row"><b>{{ ex.title | inline }}</b><span class="badge b-src">From your PDF{% if ex.page %} · p. {{ ex.page }}{% endif %}</span></div>
+    {{ ex.problem | md }}{% if ex.solution_outline %}<p class="small"><b>Solution outline (from your material):</b> {{ ex.solution_outline | inline }}</p>{% endif %}</div>{% endfor %}
+  {% if s.exercises %}<h3>Exercises from your material</h3>
+  {% for ex in s.exercises %}<div class="q"><span class="badge b-src">From your PDF{% if ex.page %} · p. {{ ex.page }}{% endif %}</span> {{ ex.text | md }}</div>{% endfor %}{% endif %}
+  {% if not s.examples and not s.exercises %}<p class="small">No examples or exercises were detected in the uploaded material.</p>{% endif %}
+
+{% elif key in ("practice_main", "practice_advanced") %}
+  {% set qs = main_q if key == "practice_main" else adv_q %}
+  <p class="small"><span class="badge b-q">AI-generated practice</span> Original questions in JEE style — not previous-year papers. Solutions are in “Detailed solutions”.</p>
+  {% for q in qs %}<div class="q"><div class="row"><b>Q{{ q.number }}.</b><span class="small">{{ q.type_label }} · {{ q.difficulty }} · {{ q.concept_tested }}</span></div>
+    {{ q.question | md }}
+    {% if q.options %}<div class="opts">{% for o in q.options %}<div><b>({{ o.id }})</b> {{ o.text | inline }}</div>{% endfor %}</div>{% else %}<div class="answer-line"></div>{% endif %}</div>
+  {% else %}<p class="small">No questions in this category passed validation, so none are shown.</p>{% endfor %}
+
+{% elif key == "solutions" %}
+  {% for q in main_q + adv_q %}<div class="card"><div class="row"><b>Q{{ q.number }} — {{ q.answer_text }}</b>
+    <span class="badge b-ok">{{ "Verified by calculation" if q.validation_status == "verified_symbolic" else "Independently re-solved" }}</span></div>
+    <ol class="steps">{% for st in q.solution_steps %}<li>{{ st | inline }}</li>{% endfor %}</ol>
+    {% if q.common_incorrect_approaches %}<p class="small"><b>Common wrong approaches:</b> {% for a in q.common_incorrect_approaches %}{{ a | inline }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}</div>{% endfor %}
+
+{% elif key == "active_recall" %}
+  {% if c.recall_prompts %}<h3>Close the book and answer</h3><ol>{% for p in c.recall_prompts %}<li>{{ p | inline }}<div class="answer-line"></div></li>{% endfor %}</ol>{% endif %}
+  {% if c.flashcards %}<h3>Flashcards <span class="badge b-ai">AI</span></h3><div class="flash">{% for f in c.flashcards %}<div class="card"><b>{{ f.front | inline }}</b><p class="small">{{ f.back | inline }}</p></div>{% endfor %}</div>{% endif %}
+  {% if c.memory_associations %}<h3>Memory associations</h3><ul>{% for m in c.memory_associations %}<li>{{ m | inline }}</li>{% endfor %}</ul>{% endif %}
+  {% if c.spaced_revision %}<h3>Spaced revision plan</h3><ul>{% for m in c.spaced_revision %}<li>{{ m | inline }}</li>{% endfor %}</ul>{% endif %}
+
+{% elif key == "revision_sheet" %}
+  {% for r in c.revision_sheet %}<div class="card"><b>{{ r.heading | inline }}</b><ul>{% for p in r.points %}<li>{{ p | inline }}</li>{% endfor %}</ul></div>{% endfor %}
+
+{% elif key == "self_assessment" %}
+  <p>Tick what you can honestly do without help. Revisit anything unticked in a few days.</p>
+  {% for item in c.self_assessment %}<div class="check"><div class="box"></div><div>{{ item | inline }}</div></div>{% endfor %}
+{% endif %}
+</section>
+{% endfor %}
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script>
+  try {
+    renderMathInElement(document.body, { delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false} ],
+      throwOnError: false, trust: false, strict: "ignore" });
+  } finally { window.__mathDone = true; }
+</script>
+</body>
+</html>

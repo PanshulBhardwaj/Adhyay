@@ -1,0 +1,5 @@
+# Optional OCR fallback for scanned PDFs (large install; CPU works, GPU faster).
+paddleocr>=2.8
+paddlepaddle>=2.6
+numpy
+Pillow
