@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Design tokens — derived from the dashboard reference: warm light-grey page, one floating rounded
+   shell, soft near-white cards, charcoal type, restrained electric blue + cyan for AI, lime for gains. */
+:root {
+  --page: #e9e8e6;
+  --shell: #f4f3f1;
+  --card: #fbfbfa;
+  --card-tint: #f0efed;
+  --line: rgba(20, 20, 20, 0.07);
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --faint: #a1a1a6;
+  --blue: #1a2bff;
+  --blue-soft: #e9ebff;
+  --cyan: #22c3ff;
+  --lime: #c8f06b;
+  --lime-ink: #2f5300;
+  --track: #dddcda;
+  --danger: #c4314b;
+  --danger-soft: #fdecef;
+  --ok: #0f7b55;
+  --ok-soft: #e6f5ee;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-shell: var(--shell);
+  --color-card: var(--card);
+  --color-card-tint: var(--card-tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-cyan: var(--cyan);
+  --color-lime: var(--lime);
+  --color-lime-ink: var(--lime-ink);
+  --color-track: var(--track);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --radius-card: 28px;
+  --radius-shell: 40px;
+  --shadow-shell: 0 30px 80px -30px rgba(30, 30, 40, 0.18), 0 2px 6px rgba(30, 30, 40, 0.04);
+  --shadow-card: 0 1px 2px rgba(30, 30, 40, 0.04), 0 8px 24px -12px rgba(30, 30, 40, 0.08);
+}
+
+html { background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
+::selection { background: var(--blue-soft); }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 10px; }
+
+.ai-orb {
+  background: radial-gradient(circle at 35% 30%, #8fe6ff 0%, var(--cyan) 30%, var(--blue) 75%);
+  box-shadow: 0 0 0 6px rgba(34, 195, 255, 0.12), 0 12px 32px -6px rgba(26, 43, 255, 0.55);
+}
+
+.prose-study p { margin: 0 0 0.6rem; line-height: 1.65; }
+.prose-study strong { font-weight: 600; }
+.prose-study ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0 0.8rem; }
+.prose-study ol { list-style: decimal; padding-left: 1.25rem; margin: 0.4rem 0 0.8rem; }
+.prose-study li { margin: 0.35rem 0; line-height: 1.95; }
+.prose-study p { line-height: 1.85; }
+.prose-study .katex { font-size: 1.05em; }
+.prose-study .katex-display { margin: 0.6rem 0; overflow-x: auto; overflow-y: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
